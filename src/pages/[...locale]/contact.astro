@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { type Lang, t, localeParams } from '../../i18n/utils';
+import { getContact, getProfile } from '../../lib/content';
+
+export function getStaticPaths() {
+  return localeParams();
+}
+const { lang } = Astro.props as { lang: Lang };
+const contact = await getContact();
+const p = (await getProfile(lang)).data;
+const address = lang === 'zh' ? contact.address_zh : contact.address_en;
+
+const academic = [
+  { key: 'orcid', label: 'ORCID', href: contact.orcid },
+  { key: 'googleScholar', label: 'Google Scholar', href: contact.googleScholar },
+  { key: 'researchGate', label: 'ResearchGate', href: contact.researchGate },
+  { key: 'pubmed', label: 'PubMed', href: contact.pubmed },
+  { key: 'github', label: 'GitHub', href: contact.github },
+  { key: 'institutionPage', label: lang === 'zh' ? '学校主页' : 'Institutional page', href: contact.institutionPage },
+].filter((l) => l.href || contact.showWhenEmpty.includes(l.key));
+---
+
+<BaseLayout lang={lang} path="contact/" title={t(lang, 'nav.contact')} description={t(lang, 'contact.intro')}>
+  <PageHeader title={t(lang, 'nav.contact')} intro={t(lang, 'contact.intro')} />
+  <section class="section">
+    <div class="container">
+      <dl class="contact-list">
+        <div>
+          <dt>{t(lang, 'contact.affiliation')}</dt>
+          <dd>
+            {p.affiliation}
+            {p.department ? <span>, {p.department}</span> : <> · <Placeholder lang={lang} label={lang === 'zh' ? '学院' : 'school'} /></>}
+          </dd>
+        </div>
+        <div>
+          <dt>{t(lang, 'contact.address')}</dt>
+          <dd>{address || <Placeholder lang={lang} />}</dd>
+        </div>
+        <div>
+          <dt>{t(lang, 'contact.email')}</dt>
+          <dd>
+            {contact.email ? (
+              <a class="email" href={`mailto:${contact.email}`}>{contact.email}</a>
+            ) : (
+              <Placeholder lang={lang} />
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>{t(lang, 'contact.academic')}</dt>
+          <dd>
+            <ul class="link-list">
+              {
+                academic.map((l) => (
+                  <li>
+                    <span class="link-label">{l.label}</span>
+                    {l.href ? (
+                      <a href={l.href} target="_blank" rel="noopener noreferrer">{l.href.replace(/^https?:\/\//, '')}</a>
+                    ) : (
+                      <Placeholder lang={lang} />
+                    )}
+                  </li>
+                ))
+              }
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</BaseLayout>

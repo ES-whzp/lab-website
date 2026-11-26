@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { render } from 'astro:content';
+import { type Lang, t, localeParams, localePath } from '../../i18n/utils';
+import { getJoin, getContact } from '../../lib/content';
+
+export function getStaticPaths() {
+  return localeParams();
+}
+const { lang } = Astro.props as { lang: Lang };
+const join = await getJoin(lang);
+const { Content } = await render(join);
+const contact = await getContact();
+---
+
+<BaseLayout lang={lang} path="join/" title={join.data.title} description={join.data.summary}>
+  <PageHeader title={join.data.title} intro={join.data.summary} />
+  <section class="section">
+    <div class="container two-col">
+      <div class="prose"><Content /></div>
+      <aside class="cv-aside">
+        <h3>{lang === 'zh' ? '招收岗位' : 'Open positions'}</h3>
+        <dl class="positions">
+          {
+            join.data.positions.map((p) => (
+              <>
+                <dt>{p.name}</dt>
+                <dd>{p.detail}</dd>
+              </>
+            ))
+          }
+        </dl>
+        <h3>{t(lang, 'join.contactCta')}</h3>
+        <p>
+          {contact.email ? <a class="email" href={`mailto:${contact.email}`}>{contact.email}</a> : <Placeholder lang={lang} label={lang === 'zh' ? '招生邮箱' : 'email'} />}
+        </p>
+        <p><a class="text-link" href={localePath(lang, 'contact/')}>{t(lang, 'nav.contact')} →</a></p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

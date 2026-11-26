@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { type Lang, t, localePath, formatDate, splitId } from '../i18n/utils';
+
+interface Props {
+  items: CollectionEntry<'news'>[];
+  lang: Lang;
+}
+const { items, lang } = Astro.props;
+const catKey = (c: string) => `news.cat.${c}` as 'news.cat.publication';
+---
+
+{
+  items.length === 0 ? (
+    <p class="muted">{t(lang, 'news.empty')}</p>
+  ) : (
+    <ul class="news-list">
+      {items.map((n) => (
+        <li class="news-item" data-category={n.data.category}>
+          <time datetime={n.data.date.toISOString().slice(0, 10)}>{formatDate(n.data.date, lang)}</time>
+          <div>
+            <span class="tag">{t(lang, catKey(n.data.category))}</span>
+            <h3>
+              <a href={localePath(lang, `news/${splitId(n.id).slug}/`)}>{n.data.title}</a>
+            </h3>
+            {n.data.summary && <p class="muted">{n.data.summary}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}

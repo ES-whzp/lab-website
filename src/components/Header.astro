@@ -1,0 +1,84 @@
+---
+/**
+ * 页眉导航。移动端菜单使用原生 <details> 实现，无需 JavaScript。
+ */
+import { type Lang, t, localePath } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  altHref: string;
+  siteName: string;
+}
+const { lang, path, altHref, siteName } = Astro.props;
+
+const items = [
+  { key: 'nav.home', path: '' },
+  { key: 'nav.research', path: 'research/' },
+  { key: 'nav.publications', path: 'publications/' },
+  { key: 'nav.team', path: 'team/' },
+  { key: 'nav.news', path: 'news/' },
+  { key: 'nav.join', path: 'join/' },
+  { key: 'nav.contact', path: 'contact/' },
+] as const;
+
+const isActive = (p: string) => (p === '' ? path === '' : path.startsWith(p));
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={localePath(lang, '')}>
+      <span class="brand-name">{siteName}</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Main">
+      <ul>
+        {
+          items.map((it) => (
+            <li>
+              <a
+                href={localePath(lang, it.path)}
+                class:list={[{ active: isActive(it.path) }]}
+                aria-current={isActive(it.path) ? 'page' : undefined}
+              >
+                {t(lang, it.key)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="lang-switch" href={altHref} hreflang={lang === 'zh' ? 'en' : 'zh-CN'} aria-label={t(lang, 'lang.switchLabel')}>
+        {t(lang, 'lang.switch')}
+      </a>
+    </nav>
+
+    <details class="nav-mobile">
+      <summary aria-label={t(lang, 'nav.menu')}>
+        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="sr-only">{t(lang, 'nav.menu')}</span>
+      </summary>
+      <nav aria-label="Mobile">
+        <ul>
+          {
+            items.map((it) => (
+              <li>
+                <a
+                  href={localePath(lang, it.path)}
+                  class:list={[{ active: isActive(it.path) }]}
+                  aria-current={isActive(it.path) ? 'page' : undefined}
+                >
+                  {t(lang, it.key)}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a class="lang-switch-mobile" href={altHref} hreflang={lang === 'zh' ? 'en' : 'zh-CN'}>
+              {t(lang, 'lang.switch')}
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

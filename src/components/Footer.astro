@@ -1,0 +1,27 @@
+---
+import { type Lang, t, localePath } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  siteName: string;
+  affiliation: string;
+}
+const { lang, siteName, affiliation } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer-name">{siteName}</p>
+      <p class="muted">{affiliation}</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href={localePath(lang, 'contact/')}>{t(lang, 'nav.contact')}</a></li>
+      <li><a href={localePath(lang, 'join/')}>{t(lang, 'nav.join')}</a></li>
+    </ul>
+  </div>
+  <div class="container footer-bottom muted">
+    <span>© {year} {siteName}. {t(lang, 'footer.rights')}</span>
+  </div>
+</footer>

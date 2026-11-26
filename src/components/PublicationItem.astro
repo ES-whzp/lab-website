@@ -1,0 +1,115 @@
+---
+/**
+ * 单篇论文条目。作者中本人加粗，并按 contributions 字段添加贡献标注。
+ */
+import type { Publication } from '../lib/content';
+import { type Lang, t, asset } from '../i18n/utils';
+import { siteConfig } from '../config/site';
+import { inlineMd } from '../lib/text';
+
+interface Props {
+  pub: Publication;
+  lang: Lang;
+  showFigure?: boolean;
+}
+const { pub, lang, showFigure = true } = Astro.props;
+const d = pub.data;
+
+const isSelf = (name: string) => siteConfig.selfNames.some((s) => s.toLowerCase() === name.trim().toLowerCase());
+const c = d.contributions;
+const authors = d.authors
+  .split(',')
+  .map((raw) => {
+    const trimmed = raw.trim();
+    const match = trimmed.match(/^(.*?)([#*]+)$/);
+    const name = (match ? match[1] : trimmed).trim();
+    const rawMark = match ? match[2] : '';
+    const self = isSelf(name);
+    const hasHash = rawMark.includes('#') || (self && c.includes('co-first'));
+    const hasStar = rawMark.includes('*') || (self && (c.includes('corresponding') || c.includes('co-corresponding')));
+    const mark = `${hasHash ? '#' : ''}${hasStar ? '*' : ''}`;
+    return { name, mark, self };
+  })
+  .filter((a) => a.name);
+
+const cite = [
+  d.volume ? `${d.volume}` : '',
+  d.issue ? `(${d.issue})` : '',
+  d.pages ? `${d.volume || d.issue ? ': ' : ''}${d.pages}` : '',
+].join('');
+
+const badges = c.map((k) => {
+  const key = {
+    first: 'pub.legend.first',
+    'co-first': 'pub.legend.cofirst',
+    corresponding: 'pub.legend.corresponding',
+    'co-corresponding': 'pub.legend.cocorresponding',
+  }[k] as 'pub.legend.first';
+  return t(lang, key);
+});
+
+const typeLabel =
+  d.type === 'chapter' ? t(lang, 'pub.type.chapter') : d.type === 'preprint' ? t(lang, 'pub.type.preprint') : d.type === 'patent' ? t(lang, 'pub.type.patent') : '';
+const summary = lang === 'zh' ? d.summary_zh : d.summary_en;
+---
+
+<article class="pub" id={pub.id}>
+  {
+    showFigure && d.figure && (
+      <a class="pub-figure" href={asset(d.figure)} target="_blank" rel="noopener">
+        <img src={asset(d.figure)} alt="" loading="lazy" decoding="async" />
+      </a>
+    )
+  }
+  <div class="pub-body">
+    <h3 class="pub-title">
+      {d.doi ? (
+        <a href={`https://doi.org/${d.doi}`} target="_blank" rel="noopener noreferrer" set:html={inlineMd(d.title)} />
+      ) : (
+        <span set:html={inlineMd(d.title)} />
+      )}
+    </h3>
+    <p class="pub-authors">
+      {
+        authors.map((a, i) => (
+          <>
+            {a.self ? (
+              <strong>
+                {a.name}
+                {a.mark && <sup>{a.mark}</sup>}
+              </strong>
+            ) : (
+              <span>
+                {a.name}
+                {a.mark && <sup>{a.mark}</sup>}
+              </span>
+            )}
+            {i < authors.length - 1 ? ', ' : ''}
+          </>
+        ))
+      }
+    </p>
+    <p class="pub-venue">
+      <em>{d.venue}</em>
+      {cite && <span>, {cite}</span>}
+      <span> ({d.year})</span>
+      {typeLabel && <span class="tag">{typeLabel}</span>}
+      {badges.map((b) => <span class="tag tag-accent">{b}</span>)}
+    </p>
+    {summary && <p class="pub-summary">{summary}</p>}
+    <ul class="pub-links">
+      {
+        d.doi && (
+          <li>
+            <a href={`https://doi.org/${d.doi}`} target="_blank" rel="noopener noreferrer">
+              {t(lang, 'pub.doi')}: {d.doi}
+            </a>
+          </li>
+        )
+      }
+      {d.pdf && <li><a href={asset(d.pdf)} target="_blank" rel="noopener">{t(lang, 'pub.pdf')}</a></li>}
+      {d.code && <li><a href={d.code} target="_blank" rel="noopener noreferrer">{t(lang, 'pub.code')}</a></li>}
+      {d.figure && <li><a href={asset(d.figure)} target="_blank" rel="noopener">{t(lang, 'pub.figure')}</a></li>}
+    </ul>
+  </div>
+</article>

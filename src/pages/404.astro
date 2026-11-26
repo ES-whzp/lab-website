@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localePath } from '../i18n/utils';
+---
+
+<BaseLayout lang="zh" path="" title="404" noindex>
+  <section class="section">
+    <div class="container narrow center">
+      <p class="eyebrow">404</p>
+      <h1>页面未找到 · Page not found</h1>
+      <p class="muted">您访问的页面不存在或已移动。The page you are looking for does not exist or has been moved.</p>
+      <p class="btn-row">
+        <a class="btn btn-primary" href={localePath('zh', '')}>返回首页</a>
+        <a class="btn" href={localePath('en', '')}>Back to home</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PublicationItem from '../../components/PublicationItem.astro';
+import { type Lang, t, localeParams } from '../../i18n/utils';
+import { getPublications, groupByYear, getContact } from '../../lib/content';
+import { stripMd } from '../../lib/text';
+
+export function getStaticPaths() {
+  return localeParams();
+}
+const { lang } = Astro.props as { lang: Lang };
+const pubs = await getPublications();
+const featured = pubs.filter((p) => p.data.featured);
+const groups = groupByYear(pubs);
+const contact = await getContact();
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: t(lang, 'nav.publications'),
+  hasPart: pubs.map((p) => ({
+    '@type': 'ScholarlyArticle',
+    headline: stripMd(p.data.title),
+    author: p.data.authors.split(',').map((a) => ({ '@type': 'Person', name: a.replace(/[#*]+$/g, '').trim() })),
+    datePublished: p.data.date.toISOString().slice(0, 10),
+    isPartOf: { '@type': 'Periodical', name: p.data.venue },
+    ...(p.data.doi ? { sameAs: `https://doi.org/${p.data.doi}`, identifier: `doi:${p.data.doi}` } : {}),
+  })),
+};
+---
+
+<BaseLayout lang={lang} path="publications/" title={t(lang, 'nav.publications')} description={t(lang, 'pub.intro')} jsonLd={ld}>
+  <PageHeader title={t(lang, 'nav.publications')} intro={t(lang, 'pub.intro')}>
+    <ul class="legend">
+      <li><span class="tag tag-accent">{t(lang, 'pub.legend.first')}</span></li>
+      <li><sup>#</sup> {t(lang, 'pub.legend.cofirst')}</li>
+      <li><sup>*</sup> {t(lang, 'pub.legend.corresponding')}</li>
+      {contact.orcid && <li><a class="text-link" href={contact.orcid} target="_blank" rel="noopener noreferrer">ORCID</a></li>}
+      {contact.googleScholar && <li><a class="text-link" href={contact.googleScholar} target="_blank" rel="noopener noreferrer">Google Scholar</a></li>}
+    </ul>
+  </PageHeader>
+
+  {
+    featured.length > 0 && (
+      <section class="section section-alt">
+        <div class="container">
+          <h2 class="section-title">{t(lang, 'pub.featured')}</h2>
+          <div class="pub-list">
+            {featured.map((p) => <PublicationItem pub={p} lang={lang} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">{t(lang, 'pub.all')} <span class="count">({pubs.length})</span></h2>
+      </div>
+      <nav class="year-nav" aria-label="Years">
+        {groups.map(([year]) => <a href={`#y${year}`}>{year}</a>)}
+      </nav>
+      {
+        groups.map(([year, list]) => (
+          <div class="year-group" id={`y${year}`}>
+            <h3 class="year-label">{year}</h3>
+            <div class="pub-list">
+              {list.map((p) => <PublicationItem pub={p} lang={lang} />)}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
