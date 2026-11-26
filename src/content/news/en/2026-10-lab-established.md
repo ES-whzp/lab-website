@@ -1,11 +1,11 @@
 ---
 title: "The Wang Lab Officially Established"
-date: 2026-10-08
+date: 2026-11-26
 category: team
-summary: "The Zhipeng Wang Lab was officially established at China Pharmaceutical University on October 8, 2026. Prospective postdocs, graduate and undergraduate students are warmly welcome to join."
+summary: "The Zhipeng Wang Lab was officially established at China Pharmaceutical University on November 26, 2026. Prospective postdocs, graduate and undergraduate students are warmly welcome to join."
 ---
 
-On October 8, 2026, the Zhipeng Wang Lab was officially established at China Pharmaceutical University.
+On November 26, 2026, the Zhipeng Wang Lab was officially established at China Pharmaceutical University.
 
 Our research focuses on three directions:
 
