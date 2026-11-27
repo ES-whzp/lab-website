@@ -32,7 +32,7 @@ const academic = [
           <dt>{t(lang, 'contact.affiliation')}</dt>
           <dd>
             {p.affiliation}
-            {p.department ? <span>, {p.department}</span> : <> · <Placeholder lang={lang} label={lang === 'zh' ? '学院' : 'school'} /></>}
+            {p.department ? <span>{lang === 'zh' ? '，' : ', '}{p.department}</span> : <> · <Placeholder lang={lang} label={lang === 'zh' ? '学院' : 'school'} /></>}
           </dd>
         </div>
         <div>

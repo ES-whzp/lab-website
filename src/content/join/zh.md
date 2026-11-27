@@ -27,4 +27,4 @@ positions:
 
 ## 申请方式
 
-请将个人简历发送至课题组邮箱wangzhp@cpu.edu.cn，标题请注明「申请职位 + 姓名」。
+请将个人简历发送至课题组邮箱 [wangzhp@cpu.edu.cn](mailto:wangzhp@cpu.edu.cn)，标题请注明「申请职位 + 姓名」。

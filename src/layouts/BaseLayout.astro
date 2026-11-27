@@ -46,12 +46,12 @@ const ldJson = ldList.map((d) => JSON.stringify(d).replace(/</g, '\\u003c'));
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!--
+    {/*
       GitHub Pages 无法设置 HTTP 响应头，这里在生产构建中用 meta 声明严格 CSP（不含 unsafe-inline）。
       本地 astro dev 模式下 Vite 通过内联 <style> 注入样式并启用热更新，因此仅在生产构建输出该策略。
       TODO(security): frame-ancestors / X-Frame-Options 只能通过响应头生效，GitHub Pages 不支持；
       如需防点击劫持，可改用支持自定义响应头的托管平台（如 Cloudflare Pages）。
-    -->
+    */}
     {
       !import.meta.env.DEV && (
         <meta

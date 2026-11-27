@@ -26,4 +26,4 @@ positions:
 
 ## How to apply
 
-Please send your CV to the lab email at wangzhp@cpu.edu.cn with the subject “Position + Name”.
+Please send your CV to the lab email at [wangzhp@cpu.edu.cn](mailto:wangzhp@cpu.edu.cn) with the subject “Position + Name”.
