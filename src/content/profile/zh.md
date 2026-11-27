@@ -4,7 +4,7 @@
 name: "王志鹏"                       # 中文姓名，例如：王某某（待填写）
 nameEn: "Zhipeng Wang"         # 英文姓名（来源：ORCID 公开档案）
 labName: "Wang Lab"  # 课题组名称
-title: "研究员，博士生导师"
+title: "特聘研究员，博士生导师"
 affiliation: "中国药科大学"
 department: "生物药物学院"                 # 学院 / 研究院名称（待填写）
 photo: ""                      # 留空时默认显示中国药科大学校徽；后期放入课题组照片（如 /images/profile/lab.jpg）即可替换

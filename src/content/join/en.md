@@ -3,13 +3,13 @@ title: "Join Us"
 summary: "We are recruiting postdocs, PhD and Master’s students, and undergraduate research interns interested in genome editing, protein engineering and structural biology."
 positions:
   - name: "Postdoctoral Fellows"
-    detail: "[To be added: number of positions, salary, contract term, etc.]"
+    detail: "1–2 positions"
   - name: "PhD Students"
-    detail: "[To be added: programs and admission routes.]"
+    detail: "1 position (Class of 2027)"
   - name: "Master’s Students"
-    detail: "[To be added: programs and admission routes.]"
+    detail: "2 positions (Class of 2027)"
   - name: "Undergraduate Interns"
-    detail: "Undergraduates from China Pharmaceutical University and other universities are welcome to join our research."
+    detail: "Undergraduates from China Pharmaceutical University are welcome to join our research."
 ---
 
 ## Research directions
@@ -22,9 +22,8 @@ positions:
 
 - Strong curiosity, responsibility and teamwork;
 - Background in biology, pharmacy, chemistry, computer science or related fields;
-- Experience in molecular biology, biochemistry, structural biology or bioinformatics is a plus;
-- [To be added: other requirements]
+- Experience in molecular biology, biochemistry, structural biology or bioinformatics is a plus.
 
 ## How to apply
 
-Please send your CV, transcripts (for graduate applicants) and representative work to the lab email (see the Contact page), with the subject “Position + Name”.
+Please send your CV to the lab email at wangzhp@cpu.edu.cn with the subject “Position + Name”.

@@ -34,5 +34,5 @@ honors: []
 
 <!-- Biography (Markdown), shown on the home page. Please revise according to your actual background. -->
 
-Zhipeng Wang is a Professor (Principal Investigator) and doctoral supervisor at China Pharmaceutical University. His lab focuses on the discovery, mechanism and translation of genome-editing tools, with three main directions: AI-guided mining of genome-editing systems and other functional biomacromolecules; structural and catalytic mechanisms of genome-editing complexes; and the exploration and translation of new genome-editing therapies.
+Zhipeng Wang is a Principal Investigator and doctoral supervisor at China Pharmaceutical University. His lab focuses on the discovery, mechanism and translation of genome-editing tools, with three main directions: AI-guided mining of genome-editing systems and other functional biomacromolecules; structural and catalytic mechanisms of genome-editing complexes; and the exploration and translation of new genome-editing therapies.
 
