@@ -58,7 +58,7 @@ export async function getJoin(lang: Lang) {
   return entry;
 }
 
-/** 将 [at] 形式显示邮箱以减少爬虫收集 */
-export function obfuscateEmail(email: string) {
-  return email.replace('@', ' [at] ');
+export async function getPageIntro(section: 'research' | 'publications' | 'team' | 'news') {
+  const entry = await getEntry('pageIntros', `${section}/_intro`);
+  return entry?.data.intro ?? '';
 }

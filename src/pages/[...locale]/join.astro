@@ -11,26 +11,56 @@ export function getStaticPaths() {
 const { lang } = Astro.props as { lang: Lang };
 const join = await getJoin(lang);
 const { Content } = await render(join);
+const apply = join.data.apply;
 ---
 
 <BaseLayout lang={lang} path="join/" title={join.data.title} description={join.data.summary}>
   <PageHeader title={join.data.title} intro={join.data.summary} />
-  <section class="section">
-    <div class="container two-col">
-      <div class="prose"><Content /></div>
-      <aside class="cv-aside">
-        <h3>{lang === 'zh' ? '招收岗位' : 'Open positions'}</h3>
-        <dl class="positions">
+
+  <section class="section section-alt">
+    <div class="container join-top">
+      <div>
+        <h2 class="section-title">Open positions</h2>
+        <dl class="position-grid">
           {
             join.data.positions.map((p) => (
-              <>
+              <div class="position-item">
                 <dt>{p.name}</dt>
                 <dd>{p.detail}</dd>
-              </>
+              </div>
             ))
           }
         </dl>
-      </aside>
+      </div>
+
+      {
+        apply && (
+          <aside class="apply-box">
+            <h2 class="section-title">How to apply</h2>
+            {apply.note && <p class="muted">{apply.note}</p>}
+            <dl class="apply-meta">
+              {apply.email && (
+                <div>
+                  <dt>Email</dt>
+                  <dd><a class="email" href={`mailto:${apply.email}`}>{apply.email}</a></dd>
+                </div>
+              )}
+              {apply.subject && (
+                <div>
+                  <dt>Subject</dt>
+                  <dd><code>{apply.subject}</code></dd>
+                </div>
+              )}
+            </dl>
+          </aside>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="prose join-prose"><Content /></div>
     </div>
   </section>
 </BaseLayout>

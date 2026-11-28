@@ -5,24 +5,22 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { type Lang, t, localePath, otherLang } from '../i18n/utils';
+import { type Lang, t, localePath } from '../i18n/utils';
 import { getProfile } from '../lib/content';
 import { siteConfig } from '../config/site';
 
 interface Props {
   lang: Lang;
-  /** 不含语言前缀的页面路径，例如 'research/'；用于语言切换与 canonical */
+  /** 页面路径，例如 'research/'；用于导航高亮与 canonical */
   path: string;
   title?: string;
   description?: string;
   /** 额外的 JSON-LD 结构化数据 */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
-  /** 当另一语言没有对应页面时，语言切换回退到该路径 */
-  altPath?: string;
   noindex?: boolean;
 }
 
-const { lang, path, title, description, jsonLd, altPath, noindex = false } = Astro.props;
+const { lang, path, title, description, jsonLd, noindex = false } = Astro.props;
 const profile = await getProfile(lang);
 const siteName = profile.data.labName;
 const fullTitle = title ? `${title} | ${siteName}` : siteName;
@@ -31,10 +29,6 @@ const desc = description || profile.data.seoDescription;
 const site = Astro.site;
 const abs = (p: string) => (site ? new URL(p, site).href : p);
 const canonical = abs(localePath(lang, path));
-const alt = otherLang(lang);
-const altHref = localePath(alt, altPath ?? path);
-const zhHref = abs(localePath('zh', lang === 'zh' ? path : (altPath ?? path)));
-const enHref = abs(localePath('en', lang === 'en' ? path : (altPath ?? path)));
 
 // JSON-LD：转义 < 防止 </script> 截断（XSS 防护）
 const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
@@ -42,7 +36,7 @@ const ldJson = ldList.map((d) => JSON.stringify(d).replace(/</g, '\\u003c'));
 ---
 
 <!doctype html>
-<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -67,9 +61,6 @@ const ldJson = ldList.map((d) => JSON.stringify(d).replace(/</g, '\\u003c'));
     <meta name="theme-color" content={siteConfig.themeColor} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="zh-CN" href={zhHref} />
-    <link rel="alternate" hreflang="en" href={enHref} />
-    <link rel="alternate" hreflang="x-default" href={zhHref} />
     <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}favicon.svg`} type="image/svg+xml" />
     <link rel="sitemap" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}sitemap.xml`} />
 
@@ -78,17 +69,17 @@ const ldJson = ldList.map((d) => JSON.stringify(d).replace(/</g, '\\u003c'));
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary" />
 
     {ldJson.map((json) => <script is:inline type="application/ld+json" set:html={json} />)}
   </head>
   <body>
     <a class="skip-link" href="#main">{t(lang, 'nav.skip')}</a>
-    <Header lang={lang} path={path} altHref={altHref} siteName={siteName} />
+    <Header lang={lang} path={path} siteName={siteName} />
     <main id="main">
       <slot />
     </main>
-    <Footer lang={lang} siteName={siteName} affiliation={profile.data.affiliation} />
+    <Footer siteName={siteName} />
   </body>
 </html>

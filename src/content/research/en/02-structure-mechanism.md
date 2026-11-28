@@ -1,11 +1,9 @@
 ---
 title: "Structure and Catalytic Mechanism of Genome-editing Complexes"
 order: 2
-summary: "Integrating structural biology and biochemistry to understand the architecture and mechanism of genome-editing complexes."
 image: "/images/research/direction-2.png"
 imageAlt: "Schematic of research direction 2"
 keywords: ["Structural biology", "Cryo-EM", "Enzyme mechanism"]
 ---
 
-
-We study the structures and catalytic mechanisms of genome-editing complexes to guide rational tool design and engineering.
+Turning newly discovered nucleases into reliable genome editors requires understanding how they assemble with guide RNAs, recognize target nucleic acids, and activate cleavage—particularly when compact effectors rely on unconventional architectures or host cofactors. Extending our studies on thioredoxin-dependent activation of Cas12p (*Nature Microbiology*, 2026) and bacterial cofactors for CRISPR activation (*Biochemistry*, 2026), we integrate cryo-EM and biochemistry to resolve key functional states of editing complexes and guide rational engineering for higher activity and specificity.

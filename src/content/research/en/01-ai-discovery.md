@@ -1,11 +1,9 @@
 ---
 title: "AI-guided Discovery of Genome Editors and Functional Biomacromolecules"
 order: 1
-summary: "Combining artificial intelligence and bioinformatics to discover new genome-editing systems and functional proteins from microbial genomes."
 image: "/images/research/direction-1.png"
 imageAlt: "Schematic of research direction 1"
 keywords: ["Artificial intelligence", "Protein mining", "CRISPR systems"]
 ---
 
-
-We use AI and bioinformatics to systematically mine new genome-editing systems and other functional biomacromolecules, followed by functional characterization and engineering.
+Most widely used genome editors are large, constrained by targeting requirements, and sample only a tiny fraction of natural microbial and phage diversity. Building on our discovery of phage-associated Cas12p nucleases (*Nature Microbiology*, 2026) and our workflow for identifying miniature Cas12 systems (*ACS Chemical Biology*, 2026), we combine AI-guided sequence and structure mining with high-throughput functional screening to uncover compact genome editors and other functional biomacromolecules from unexplored genomic dark matter.

@@ -3,18 +3,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { render } from 'astro:content';
 import { type Lang, t, localeParams, asset, splitId } from '../../i18n/utils';
-import { getResearch } from '../../lib/content';
+import { getResearch, getPageIntro } from '../../lib/content';
 
 export function getStaticPaths() {
   return localeParams();
 }
 const { lang } = Astro.props as { lang: Lang };
 const items = await getResearch(lang);
+const intro = await getPageIntro('research');
 const rendered = await Promise.all(items.map(async (r) => ({ r, Content: (await render(r)).Content })));
 ---
 
-<BaseLayout lang={lang} path="research/" title={t(lang, 'nav.research')} description={t(lang, 'research.intro')}>
-  <PageHeader title={t(lang, 'nav.research')} intro={t(lang, 'research.intro')} />
+<BaseLayout lang={lang} path="research/" title={t(lang, 'nav.research')} description={intro}>
+  <PageHeader title={t(lang, 'nav.research')} intro={intro} />
   <section class="section">
     <div class="container">
       {
@@ -23,7 +24,6 @@ const rendered = await Promise.all(items.map(async (r) => ({ r, Content: (await 
             <div class="research-text">
               <p class="direction-num">{String(i + 1).padStart(2, '0')}</p>
               <h2>{r.data.title}</h2>
-              <p class="lead-sm">{r.data.summary}</p>
               <div class="prose"><Content /></div>
               {r.data.keywords.length > 0 && (
                 <ul class="keyword-list" aria-label={t(lang, 'research.keywords')}>
@@ -35,7 +35,7 @@ const rendered = await Promise.all(items.map(async (r) => ({ r, Content: (await 
               {r.data.image ? (
                 <img src={asset(r.data.image)} alt={r.data.imageAlt} loading="lazy" decoding="async" />
               ) : (
-                <div class="figure-placeholder">{lang === 'zh' ? '研究示意图（待添加）' : 'Schematic (to be added)'}</div>
+                <div class="figure-placeholder">Schematic (to be added)</div>
               )}
             </figure>
           </article>

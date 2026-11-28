@@ -26,7 +26,6 @@ const profile = defineCollection({
     labName: z.string(),
     title: z.string(),
     affiliation: z.string(),
-    department: z.string().default(''),
     photo: link,
     tagline: z.string().default(''),
     seoDescription: z.string(),
@@ -44,9 +43,8 @@ const profile = defineCollection({
 const settings = defineCollection({
   loader: md('settings'),
   schema: z.object({
+    intro: z.string().default(''),
     email: z.string().default(''),
-    orcid: link,
-    googleScholar: link,
     researchGate: link,
     github: link,
     pubmed: link,
@@ -62,7 +60,7 @@ const research = defineCollection({
   schema: z.object({
     title: z.string(),
     order: z.number(),
-    summary: z.string(),
+    summary: z.string().default(''),
     image: link,
     imageAlt: z.string().default(''),
     keywords: z.array(z.string()).default([]),
@@ -133,7 +131,21 @@ const join = defineCollection({
     title: z.string(),
     summary: z.string(),
     positions: z.array(z.object({ name: z.string(), detail: z.string() })).default([]),
+    apply: z
+      .object({
+        email: z.string().default(''),
+        subject: z.string().default(''),
+        note: z.string().default(''),
+      })
+      .optional(),
   }),
 });
 
-export const collections = { profile, settings, research, publications, team, news, join };
+const pageIntros = defineCollection({
+  loader: glob({ pattern: '*/_intro.md', base: './src/content' }),
+  schema: z.object({
+    intro: z.string().default(''),
+  }),
+});
+
+export const collections = { profile, settings, research, publications, team, news, join, pageIntros };

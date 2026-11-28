@@ -7,10 +7,9 @@ import { type Lang, t, localePath } from '../i18n/utils';
 interface Props {
   lang: Lang;
   path: string;
-  altHref: string;
   siteName: string;
 }
-const { lang, path, altHref, siteName } = Astro.props;
+const { lang, path, siteName } = Astro.props;
 
 const items = [
   { key: 'nav.home', path: '' },
@@ -47,9 +46,6 @@ const isActive = (p: string) => (p === '' ? path === '' : path.startsWith(p));
           ))
         }
       </ul>
-      <a class="lang-switch" href={altHref} hreflang={lang === 'zh' ? 'en' : 'zh-CN'} aria-label={t(lang, 'lang.switchLabel')}>
-        {t(lang, 'lang.switch')}
-      </a>
     </nav>
 
     <details class="nav-mobile">
@@ -72,11 +68,6 @@ const isActive = (p: string) => (p === '' ? path === '' : path.startsWith(p));
               </li>
             ))
           }
-          <li>
-            <a class="lang-switch-mobile" href={altHref} hreflang={lang === 'zh' ? 'en' : 'zh-CN'}>
-              {t(lang, 'lang.switch')}
-            </a>
-          </li>
         </ul>
       </nav>
     </details>

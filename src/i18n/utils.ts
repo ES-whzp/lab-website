@@ -1,7 +1,7 @@
 import { ui, defaultLang, type Lang, type UIKey } from './ui';
 
 export { type Lang, defaultLang };
-export const locales: Lang[] = ['zh', 'en'];
+export const locales: Lang[] = ['en'];
 
 export function t(lang: Lang, key: UIKey): string {
   return ui[lang][key] ?? ui[defaultLang][key];
@@ -37,14 +37,10 @@ export function localeParams() {
   }));
 }
 
-export function otherLang(lang: Lang): Lang {
-  return lang === 'zh' ? 'en' : 'zh';
-}
-
-export function formatDate(date: Date, lang: Lang): string {
-  return new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-US', {
+export function formatDate(date: Date, _lang?: Lang): string {
+  return new Intl.DateTimeFormat('en-US', {
     year: 'numeric',
-    month: lang === 'zh' ? 'long' : 'short',
+    month: 'short',
     day: 'numeric',
     timeZone: 'Asia/Shanghai',
   }).format(date);

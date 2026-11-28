@@ -1,13 +1,10 @@
 /**
- * 站点级配置（与内容无关的技术参数）。
- * 个人信息、联系方式等内容请在 src/content/ 下的 Markdown 中修改。
+ * Site-level technical settings.
+ * Lab profile, contact, research, publications, team, and news are managed in src/content/.
  */
 export const siteConfig = {
-  /** 在作者列表中需要加粗显示的本人姓名写法 */
+  /** Author name variants to highlight in bold in publication lists */
   selfNames: ['Zhipeng Wang', 'Wang Z', 'Z. Wang', 'Wang, Z.'],
-  /** 首页显示的代表作与新闻数量 */
-  homeFeaturedCount: 4,
-  homeNewsCount: 4,
-  /** 主题色（中国药科大学校徽标准蓝） */
+  /** Theme color (China Pharmaceutical University Blue) */
   themeColor: '#063190',
 };

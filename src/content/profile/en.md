@@ -1,20 +1,15 @@
 ---
 # ============ Profile (English) ============
-# Empty fields are shown as "To be added" on the website. Please complete them before going live.
 name: "Zhipeng Wang"
 nameEn: "Zhipeng Wang"
 labName: "Wang Lab"
 title: "Principal Investigator, Doctoral Supervisor"
 affiliation: "China Pharmaceutical University"
-department: "School of Biopharmacy"                 # School / Institute (to be added)
-photo: ""                      # Homepage hero photo (shows CPU emblem when empty; replace with e.g. /images/profile/lab.jpg later)
-tagline: "AI-guided discovery of genome editors · Structure and mechanism of editing complexes · Genome-editing therapeutics"
+photo: "/images/profile/TheEternalGame.png"                      # Homepage hero photo (shows CPU emblem when empty; replace with e.g. /images/profile/lab.jpg later)
 seoDescription: "Homepage of the Zhipeng Wang Lab at China Pharmaceutical University: AI-guided discovery of genome-editing systems, structural and catalytic mechanisms of genome-editing complexes, and development of genome-editing therapies."
 vision: >-
-  Powered by artificial intelligence and structural biology, we aim to discover new genome-editing systems and
-  functional biomacromolecules from the vast diversity of microbial genomes, to understand how they recognize and
-  cut nucleic acids, and to engineer them into safe, efficient and deliverable tools — ultimately bringing new
-  genome-editing therapies to patients.
+  Exploring the molecular diversity of life through computation and structural biology
+  to build next-generation genome-editing technologies for human health.
 education:
   - period: "2018 – 2023"
     degree: "PhD"
@@ -31,8 +26,3 @@ experience:
     org: "ShanghaiTech University"
 honors: []
 ---
-
-<!-- Biography (Markdown), shown on the home page. Please revise according to your actual background. -->
-
-Zhipeng Wang is a Principal Investigator and doctoral supervisor at China Pharmaceutical University. His lab focuses on the discovery, mechanism and translation of genome-editing tools, with three main directions: AI-guided mining of genome-editing systems and other functional biomacromolecules; structural and catalytic mechanisms of genome-editing complexes; and the exploration and translation of new genome-editing therapies.
-

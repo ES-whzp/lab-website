@@ -1,22 +1,20 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
-import { type Lang, t, localePath, formatDate, splitId, defaultLang, asset } from '../../../i18n/utils';
+import { type Lang, t, localePath, formatDate, splitId, asset } from '../../../i18n/utils';
 
 export async function getStaticPaths() {
-  const all = await getCollection('news', (e) => !e.data.draft);
-  const ids = new Set(all.map((e) => e.id));
+  const all = await getCollection('news', (e) => !e.data.draft && splitId(e.id).lang === 'en');
   return all.map((entry) => {
-    const { lang, slug } = splitId(entry.id);
-    const other = lang === 'zh' ? 'en' : 'zh';
+    const { slug } = splitId(entry.id);
     return {
-      params: { locale: lang === defaultLang ? undefined : lang, slug },
-      props: { entry, lang: lang as Lang, hasAlt: ids.has(`${other}/${slug}`) },
+      params: { locale: undefined, slug },
+      props: { entry, lang: 'en' as Lang },
     };
   });
 }
 
-const { entry, lang, hasAlt } = Astro.props;
+const { entry, lang } = Astro.props;
 const { Content } = await render(entry);
 const slug = splitId(entry.id).slug;
 const path = `news/${slug}/`;
@@ -33,7 +31,6 @@ const ld = {
 <BaseLayout
   lang={lang}
   path={path}
-  altPath={hasAlt ? path : 'news/'}
   title={entry.data.title}
   description={entry.data.summary || entry.data.title}
   jsonLd={ld}

@@ -3,18 +3,19 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 import NewsList from '../../../components/NewsList.astro';
 import { type Lang, t, localeParams } from '../../../i18n/utils';
-import { getNews } from '../../../lib/content';
+import { getNews, getPageIntro } from '../../../lib/content';
 
 export function getStaticPaths() {
   return localeParams();
 }
 const { lang } = Astro.props as { lang: Lang };
 const news = await getNews(lang);
+const intro = await getPageIntro('news');
 const years = [...new Set(news.map((n) => n.data.date.getFullYear()))].sort((a, b) => b - a);
 ---
 
-<BaseLayout lang={lang} path="news/" title={t(lang, 'nav.news')} description={t(lang, 'news.intro')}>
-  <PageHeader title={t(lang, 'nav.news')} intro={t(lang, 'news.intro')} />
+<BaseLayout lang={lang} path="news/" title={t(lang, 'nav.news')} description={intro}>
+  <PageHeader title={t(lang, 'nav.news')} intro={intro} />
   <section class="section">
     <div class="container narrow-wide">
       {
