@@ -17,7 +17,7 @@
    - 本站当前为纯英文学术网站，路由直接位于根路径（`/`、`/research/`、`/publications/`、`/team/`、`/news/`、`/join/`、`/contact/`）。
    - 界面固定文案统一维护在 `src/i18n/ui.ts`；各栏目的副标题导语统一维护在 `src/content/*/_intro.md`、`src/content/join/en.md`（`summary`）及 `src/content/settings/contact.md`（`intro`）。
 4. **零冗余依赖与纯静态**
-   - 本站为纯静态输出（`output: 'static'`），不引入后端服务、数据库、付费 API 或外部 CDN 字体/脚本。
+   - 本站为纯静态输出（`output: 'static'`），不引入后端服务、数据库、付费 API 或外部 CDN 字体/脚本（唯一例外：在 `BaseLayout.astro` 生产构建中统一引入 Umami Cloud 访问统计脚本，CSP 已放行 `cloud.umami.is` 与 `api-gateway.umami.dev`，不得在其他位置重复引入）。
    - 尽量避免新增第三方 npm 依赖；移动端导航使用原生 `<details>` 实现，无客户端 JS 依赖。
 5. **发布边界**
    - 未经用户明确确认，不得执行 `git push` 或任何将网站发布到公网的操作。

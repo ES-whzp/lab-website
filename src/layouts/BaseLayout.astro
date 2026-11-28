@@ -50,7 +50,7 @@ const ldJson = ldList.map((d) => JSON.stringify(d).replace(/</g, '\\u003c'));
       !import.meta.env.DEV && (
         <meta
           http-equiv="Content-Security-Policy"
-          content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+          content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev; object-src 'none'; base-uri 'self'; form-action 'none'"
         />
       )
     }
@@ -73,6 +73,18 @@ const ldJson = ldList.map((d) => JSON.stringify(d).replace(/</g, '\\u003c'));
     <meta name="twitter:card" content="summary" />
 
     {ldJson.map((json) => <script is:inline type="application/ld+json" set:html={json} />)}
+    {/* Umami Cloud 访问统计：仅生产构建加载；data-domains 限定只统计正式域名，排除 localhost / npm run preview */}
+    {
+      !import.meta.env.DEV && (
+        <script
+          is:inline
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id="326313b3-2a4b-4c86-826a-9a68ef40f957"
+          data-domains="wangzhp.com,www.wangzhp.com"
+        ></script>
+      )
+    }
   </head>
   <body>
     <a class="skip-link" href="#main">{t(lang, 'nav.skip')}</a>
