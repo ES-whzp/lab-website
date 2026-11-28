@@ -1,6 +1,6 @@
 ---
 title: "Join Us"
-summary: "We are recruiting postdocs, PhD students, master's students, and undergraduate students who are passionate about harnessing AI for biological discovery, uncovering biological dark matter, and developing next-generation gene-editing therapeutics."
+summary: "We are recruiting postdocs, PhD students, Master’s students, and undergraduate students who are passionate about harnessing AI for biological discovery, uncovering biological dark matter, and developing next-generation gene-editing therapeutics."
 positions:
   - name: "Postdoctoral Fellows"
     detail: "1–2 positions"
@@ -15,12 +15,6 @@ apply:
   subject: "Position + Name"
   note: "Please send your CV to the lab email below."
 ---
-
-<!-- ## Research directions
-
-- AI-guided discovery of genome-editing systems and other functional biomacromolecules
-- Structure and catalytic mechanism of genome-editing complexes
-- Exploration and translation of new genome-editing therapies -->
 
 ## Requirements
 

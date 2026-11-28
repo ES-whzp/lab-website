@@ -63,6 +63,7 @@ const research = defineCollection({
     summary: z.string().default(''),
     image: link,
     imageAlt: z.string().default(''),
+    caption: z.string().default(''),
     keywords: z.array(z.string()).default([]),
   }),
 });

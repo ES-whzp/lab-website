@@ -1,8 +1,9 @@
 ---
 title: "AI-guided Discovery of Genome Editors and Functional Biomacromolecules"
 order: 1
-image: "/images/research/direction-1.png"
+image: "/images/research/direction-1.webp"
 imageAlt: "Schematic of research direction 1"
+caption: "Seeking hidden editors in biological dark matter"
 keywords: ["Artificial intelligence", "Protein mining", "CRISPR systems"]
 ---
 

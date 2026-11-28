@@ -36,59 +36,85 @@ const initials = (s: string) => s.split(/\s+/).map((w) => w[0]).join('').slice(0
                   const interests = d.interests_en;
                   const dest = d.destination_en;
                   return (
-                    <li class="member">
+                    <li class:list={['member', { 'member-pi': role === 'pi' }]}>
                       {d.photo ? (
-                        <img class="avatar" src={asset(d.photo)} alt={name(m)} loading="lazy" width="120" height="160" />
+                        <img
+                          class="avatar"
+                          src={asset(d.photo)}
+                          alt={name(m)}
+                          loading="lazy"
+                          width={role === 'pi' ? 120 : 96}
+                          height={role === 'pi' ? 160 : 128}
+                        />
                       ) : (
                         <span class="avatar avatar-initials" aria-hidden="true">{initials(name(m))}</span>
                       )}
-                      <div>
+                      <div class="member-header">
                         <h3>{name(m)}</h3>
-                        {title && <p class="member-title">{title}</p>}
+                        {title && (
+                          <p class="member-title">
+                            {title
+                              .trim()
+                              .split('\n')
+                              .map((line, i) => (
+                                <>
+                                  {i > 0 && <br />}
+                                  {line}
+                                </>
+                              ))}
+                          </p>
+                        )}
                         {interests && <p class="muted">{interests}</p>}
+                        {d.email && <p class="small"><a class="email" href={`mailto:${d.email}`}>{d.email}</a></p>}
                         {d.joined && role !== 'alumni' && <p class="muted small">{t(lang, 'team.since')}: {d.joined}</p>}
                         {role === 'alumni' && dest && <p class="muted small">{d.graduated} · {t(lang, 'team.now')}: {dest}</p>}
                       </div>
+                      {role === 'pi' && (piProfile.education.length > 0 || piProfile.experience.length > 0) && (
+                        <div class="cv-grid pi-cv">
+                          {piProfile.education.length > 0 && (
+                            <div class="cv-aside">
+                              <h3>{t(lang, 'profile.education')}</h3>
+                              <ul class="timeline">
+                                {piProfile.education.map((e) => (
+                                  <li>
+                                    <span class="period">{e.period}</span>
+                                    <span class="timeline-detail">
+                                      <span class="timeline-role">{e.degree}</span>
+                                      <span class="timeline-org">{e.org}</span>
+                                    </span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                          {piProfile.experience.length > 0 && (
+                            <div class="cv-aside">
+                              <h3>{t(lang, 'profile.experience')}</h3>
+                              <ul class="timeline">
+                                {piProfile.experience.map((e) => (
+                                  <li>
+                                    <span class="period">{e.period}</span>
+                                    <span class="timeline-detail">
+                                      <span class="timeline-role">{e.role}</span>
+                                      <span class="timeline-org">{e.org}</span>
+                                    </span>
+                                  </li>
+                                ))}
+                              </ul>
+                              {piProfile.honors.length > 0 && (
+                                <>
+                                  <h3>{t(lang, 'profile.honors')}</h3>
+                                  <ul class="plain-list">{piProfile.honors.map((h) => <li>{h}</li>)}</ul>
+                                </>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </li>
                   );
                 })}
               </ul>
-              {role === 'pi' && (piProfile.education.length > 0 || piProfile.experience.length > 0) && (
-                <div class="cv-grid pi-cv">
-                  {piProfile.education.length > 0 && (
-                    <div class="cv-aside">
-                      <h3>{t(lang, 'profile.education')}</h3>
-                      <ul class="timeline">
-                        {piProfile.education.map((e) => (
-                          <li>
-                            <span class="period">{e.period}</span>
-                            <span>{e.degree}, {e.org}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                  {piProfile.experience.length > 0 && (
-                    <div class="cv-aside">
-                      <h3>{t(lang, 'profile.experience')}</h3>
-                      <ul class="timeline">
-                        {piProfile.experience.map((e) => (
-                          <li>
-                            <span class="period">{e.period}</span>
-                            <span>{e.role}, {e.org}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      {piProfile.honors.length > 0 && (
-                        <>
-                          <h3>{t(lang, 'profile.honors')}</h3>
-                          <ul class="plain-list">{piProfile.honors.map((h) => <li>{h}</li>)}</ul>
-                        </>
-                      )}
-                    </div>
-                  )}
-                </div>
-              )}
             </div>
           );
         })

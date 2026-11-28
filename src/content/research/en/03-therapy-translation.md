@@ -1,8 +1,9 @@
 ---
 title: "Exploration and Translation of Genome-editing Therapies"
 order: 3
-image: "/images/research/direction-3.png"
+image: "/images/research/direction-3.webp"
 imageAlt: "Schematic of research direction 3"
+caption: "Translating engineered editors toward precision medicine"
 keywords: ["Gene therapy"]
 ---
 

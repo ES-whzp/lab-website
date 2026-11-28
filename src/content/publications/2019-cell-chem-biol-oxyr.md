@@ -1,5 +1,5 @@
 ---
-title: "A Highly Efficient CRISPR-Cas9-Based Genome Engineering Platform in *Acinetobacter baumannii* to Understand the H2O2-Sensing Mechanism of OxyR"
+title: "A Highly Efficient CRISPR-Cas9-Based Genome Engineering Platform in *Acinetobacter baumannii* to Understand the H₂O₂-Sensing Mechanism of OxyR"
 authors: "Yu Wang, Zhipeng Wang, Yan Chen, Xiaoting Hua, Yunsong Yu, Quanjiang Ji*"
 year: 2019
 date: 2019-12-19

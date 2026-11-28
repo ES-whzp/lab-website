@@ -5,7 +5,7 @@ nameEn: "Zhipeng Wang"
 labName: "Wang Lab"
 title: "Principal Investigator, Doctoral Supervisor"
 affiliation: "China Pharmaceutical University"
-photo: "/images/profile/TheEternalGame.png"                      # Homepage hero photo (shows CPU emblem when empty; replace with e.g. /images/profile/lab.jpg later)
+photo: "/images/profile/TheEternalGame.webp"                      # Homepage hero photo (shows CPU emblem when empty; replace with e.g. /images/profile/lab.jpg later)
 seoDescription: "Homepage of the Zhipeng Wang Lab at China Pharmaceutical University: AI-guided discovery of genome-editing systems, structural and catalytic mechanisms of genome-editing complexes, and development of genome-editing therapies."
 vision: >-
   Exploring the molecular diversity of life through computation and structural biology

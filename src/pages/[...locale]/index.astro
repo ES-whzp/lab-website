@@ -44,6 +44,7 @@ const personLd = {
       <div class="hero-text">
         <p class="eyebrow">{p.affiliation}</p>
         <h1>{displayName}</h1>
+        {p.title && <p class="hero-role">{p.title}</p>}
         {p.vision && <p class="hero-tagline">{p.vision}</p>}
         <ul class="hero-links">
           <li><a class="btn btn-primary" href={localePath(lang, 'research/')}>{t(lang, 'nav.research')}</a></li>
@@ -53,7 +54,7 @@ const personLd = {
       <figure class:list={['hero-photo', { 'hero-photo-emblem': !p.photo }]}>
         {
           p.photo ? (
-            <img src={asset(p.photo)} alt={displayName} width="1536" height="1024" />
+            <img src={asset(p.photo)} alt={displayName} width="1200" height="800" />
           ) : (
             <img
               src={asset('/images/profile/cpu-emblem.png')}
@@ -70,7 +71,7 @@ const personLd = {
   <section class="cta">
     <div class="container cta-inner">
       <p>{join.data.summary}</p>
-      <a class="btn btn-light" href={localePath(lang, 'join/')}>{t(lang, 'nav.join')} →</a>
+      <a class="btn btn-primary" href={localePath(lang, 'join/')}>{t(lang, 'nav.join')} →</a>
     </div>
   </section>
 </BaseLayout>

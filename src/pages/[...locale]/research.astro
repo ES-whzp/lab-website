@@ -37,6 +37,7 @@ const rendered = await Promise.all(items.map(async (r) => ({ r, Content: (await 
               ) : (
                 <div class="figure-placeholder">Schematic (to be added)</div>
               )}
+              {r.data.image && r.data.caption && <figcaption>{r.data.caption}</figcaption>}
             </figure>
           </article>
         ))

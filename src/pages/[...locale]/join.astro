@@ -18,8 +18,8 @@ const apply = join.data.apply;
   <PageHeader title={join.data.title} intro={join.data.summary} />
 
   <section class="section section-alt">
-    <div class="container join-top">
-      <div>
+    <div class:list={['container', 'join-grid', !apply && 'join-grid-two']}>
+      <div class="join-card join-positions">
         <h2 class="section-title">Open positions</h2>
         <dl class="position-grid">
           {
@@ -35,9 +35,9 @@ const apply = join.data.apply;
 
       {
         apply && (
-          <aside class="apply-box">
+          <aside class="join-card apply-box">
             <h2 class="section-title">How to apply</h2>
-            {apply.note && <p class="muted">{apply.note}</p>}
+            {apply.note && <p class="muted apply-note">{apply.note}</p>}
             <dl class="apply-meta">
               {apply.email && (
                 <div>
@@ -55,12 +55,10 @@ const apply = join.data.apply;
           </aside>
         )
       }
-    </div>
-  </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="prose join-prose"><Content /></div>
+      <div class="join-card join-requirements">
+        <div class="prose join-prose"><Content /></div>
+      </div>
     </div>
   </section>
 </BaseLayout>

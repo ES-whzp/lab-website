@@ -1,8 +1,9 @@
 ---
 title: "Structure and Catalytic Mechanism of Genome-editing Complexes"
 order: 2
-image: "/images/research/direction-2.png"
+image: "/images/research/direction-2.webp"
 imageAlt: "Schematic of research direction 2"
+caption: "Deciphering molecular architecture to guide rational engineering"
 keywords: ["Structural biology", "Cryo-EM", "Enzyme mechanism"]
 ---
 
