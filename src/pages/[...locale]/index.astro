@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { type Lang, t, localePath, localeParams, asset } from '../../i18n/utils';
-import { getProfile, getContact, getResearch, getJoin } from '../../lib/content';
+import { getProfile, getContact, getResearch, getJoin, getTeam } from '../../lib/content';
 
 export function getStaticPaths() {
   return localeParams();
@@ -13,6 +13,7 @@ const p = profile.data;
 const contact = await getContact();
 const research = await getResearch(lang);
 const join = await getJoin(lang);
+const piPhoto = (await getTeam()).find((m) => m.data.role === 'pi')?.data.photo;
 const displayName = p.name || p.nameEn;
 
 const site = Astro.site;
@@ -31,7 +32,7 @@ const personLd = {
     },
     knowsAbout: research.map((r) => r.data.title),
     ...(contact.email ? { email: `mailto:${contact.email}` } : {}),
-    ...(p.photo && site ? { image: new URL(asset(p.photo), site).href } : {}),
+    ...(piPhoto && site ? { image: new URL(asset(piPhoto), site).href } : {}),
     ...(site ? { url: new URL(localePath(lang, ''), site).href } : {}),
     ...(sameAs.length ? { sameAs } : {}),
   },
@@ -48,16 +49,16 @@ const personLd = {
         {p.vision && <p class="hero-tagline">{p.vision}</p>}
         <ul class="hero-links">
           <li><a class="btn btn-primary" href={localePath(lang, 'research/')}>{t(lang, 'nav.research')}</a></li>
-          <li><a class="btn" href={localePath(lang, 'join/')}>{t(lang, 'nav.join')}</a></li>
+          <li><a class="btn" href={localePath(lang, 'publications/')}>{t(lang, 'nav.publications')}</a></li>
         </ul>
       </div>
       <figure class:list={['hero-photo', { 'hero-photo-emblem': !p.photo }]}>
         {
           p.photo ? (
-            <img src={asset(p.photo)} alt={displayName} width="1200" height="800" />
+            <img src={asset(p.photo)} alt="Ink-wash illustration representing Wang Lab research" width="1200" height="800" />
           ) : (
             <img
-              src={asset('/images/profile/cpu-emblem.png')}
+              src={asset('/images/profile/cpu-emblem.webp')}
               alt={p.affiliation}
               width="320"
               height="320"

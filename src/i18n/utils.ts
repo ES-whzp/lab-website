@@ -13,8 +13,8 @@ const BASE = import.meta.env.BASE_URL.endsWith('/')
   : `${import.meta.env.BASE_URL}/`;
 
 /**
- * 生成站内链接。path 为不含语言前缀的路径，如 'research/'。
- * 中文为默认语言（无前缀），英文使用 /en/ 前缀。
+ * 生成站内链接。path 为页面路径，如 'research/'。
+ * 纯英文单语站点直接挂载在根路径 / 下。
  */
 export function localePath(lang: Lang, path = ''): string {
   const clean = path.replace(/^\/+/, '');
@@ -29,7 +29,7 @@ export function asset(path: string): string {
   return `${BASE}${path.replace(/^\/+/, '')}`;
 }
 
-/** getStaticPaths 使用的语言参数：中文 locale 为 undefined（根路径），英文为 'en' */
+/** getStaticPaths 使用的语言参数：默认英文 locale 为 undefined（根路径） */
 export function localeParams() {
   return locales.map((lang) => ({
     params: { locale: lang === defaultLang ? undefined : lang },
@@ -46,7 +46,7 @@ export function formatDate(date: Date, _lang?: Lang): string {
   }).format(date);
 }
 
-/** 内容 id 形如 'zh/xxx'，取出语言与 slug */
+/** 内容 id 形如 'en/xxx'，取出语言与 slug */
 export function splitId(id: string): { lang: string; slug: string } {
   const [lang, ...rest] = id.split('/');
   return { lang, slug: rest.join('/') };

@@ -1,6 +1,6 @@
 ---
 # ============ Contact & Academic Links ============
-intro: "We welcome academic exchange, collaboration and inquiries from prospective members."
+intro: "We welcome academic exchange, collaboration, and inquiries from prospective members."
 email: "wangzhp@cpu.edu.cn"
 researchGate: ""
 github: ""

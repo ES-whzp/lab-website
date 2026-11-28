@@ -1,3 +1,3 @@
 ---
-intro: "Publications, research progress, academic exchanges and lab life."
+intro: "Publications, research progress, academic exchanges, and lab life."
 ---

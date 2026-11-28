@@ -18,5 +18,7 @@ apply:
 
 ## Requirements
 
-- Strong curiosity, responsibility and teamwork;
-- Background in biology, pharmacy, chemistry, computer science or related fields.
+- Scientific curiosity
+- A strong sense of responsibility
+- A collaborative mindset
+- A background in biology, pharmacy, bioinformatics, or related fields

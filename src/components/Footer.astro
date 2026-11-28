@@ -1,4 +1,6 @@
 ---
+import { asset } from '../i18n/utils';
+
 interface Props {
   siteName: string;
 }
@@ -8,6 +10,15 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="container footer-bottom muted">
+    <img
+      class="footer-emblem"
+      src={asset('/images/profile/cpu-emblem.webp')}
+      alt="China Pharmaceutical University"
+      width="90"
+      height="90"
+      loading="lazy"
+      decoding="async"
+    />
     <span>© {year} {siteName}</span>
   </div>
 </footer>

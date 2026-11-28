@@ -38,16 +38,6 @@ const cite = [
   d.pages ? `${d.volume || d.issue ? ': ' : ''}${d.pages}` : '',
 ].join('');
 
-const badges = c.map((k) => {
-  const key = {
-    first: 'pub.legend.first',
-    'co-first': 'pub.legend.cofirst',
-    corresponding: 'pub.legend.corresponding',
-    'co-corresponding': 'pub.legend.cocorresponding',
-  }[k] as 'pub.legend.first';
-  return t(lang, key);
-});
-
 const typeLabel =
   d.type === 'chapter' ? t(lang, 'pub.type.chapter') : d.type === 'preprint' ? t(lang, 'pub.type.preprint') : d.type === 'patent' ? t(lang, 'pub.type.patent') : '';
 const summary = d.summary_en;
@@ -56,7 +46,7 @@ const summary = d.summary_en;
 <article class="pub" id={pub.id}>
   {
     showFigure && d.figure && (
-      <a class="pub-figure" href={asset(d.figure)} target="_blank" rel="noopener">
+      <a class="pub-figure" href={asset(d.figure)} target="_blank" rel="noopener noreferrer">
         <img src={asset(d.figure)} alt="" loading="lazy" decoding="async" />
       </a>
     )
@@ -94,7 +84,6 @@ const summary = d.summary_en;
       {cite && <span>, {cite}</span>}
       <span> ({d.year})</span>
       {typeLabel && <span class="tag">{typeLabel}</span>}
-      {badges.map((b) => <span class="tag tag-accent">{b}</span>)}
     </p>
     {summary && <p class="pub-summary">{summary}</p>}
     <ul class="pub-links">
@@ -107,9 +96,9 @@ const summary = d.summary_en;
           </li>
         )
       }
-      {d.pdf && <li><a href={asset(d.pdf)} target="_blank" rel="noopener">{t(lang, 'pub.pdf')}</a></li>}
+      {d.pdf && <li><a href={asset(d.pdf)} target="_blank" rel="noopener noreferrer">{t(lang, 'pub.pdf')}</a></li>}
       {d.code && <li><a href={d.code} target="_blank" rel="noopener noreferrer">{t(lang, 'pub.code')}</a></li>}
-      {d.figure && <li><a href={asset(d.figure)} target="_blank" rel="noopener">{t(lang, 'pub.figure')}</a></li>}
+      {d.figure && <li><a href={asset(d.figure)} target="_blank" rel="noopener noreferrer">{t(lang, 'pub.figure')}</a></li>}
     </ul>
   </div>
 </article>
