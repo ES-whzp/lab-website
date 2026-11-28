@@ -50,7 +50,7 @@ const ldJson = ldList.map((d) => JSON.stringify(d).replace(/</g, '\\u003c'));
       !import.meta.env.DEV && (
         <meta
           http-equiv="Content-Security-Policy"
-          content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev; object-src 'none'; base-uri 'self'; form-action 'none'"
+          content="default-src 'self'; script-src 'self' https://cloud.umami.is; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; object-src 'none'; base-uri 'self'; form-action 'none'"
         />
       )
     }
