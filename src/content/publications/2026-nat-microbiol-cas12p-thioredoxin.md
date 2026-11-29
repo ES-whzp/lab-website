@@ -10,6 +10,7 @@ pages: "81-93"
 doi: "10.1038/s41564-025-02224-z"
 type: journal
 featured: true
+featuredOrder: 1
 # 作者贡献：first / co-first / corresponding / co-corresponding（可多选）
 contributions: [co-first]
 # 共同第一/通讯作者标注请对照原文核实；可用 equalContribution 列出共同一作姓名

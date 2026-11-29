@@ -49,7 +49,7 @@ const personLd = {
         {p.title && <p class="hero-role">{p.title}</p>}
         {visionText && <p class="hero-tagline">{visionText}</p>}
         <ul class="hero-links">
-          <li><a class="btn btn-primary" href={localePath(lang, 'research/')}>{t(lang, 'nav.research')}</a></li>
+          <li><a class="btn" href={localePath(lang, 'research/')}>{t(lang, 'nav.research')}</a></li>
           <li><a class="btn" href={localePath(lang, 'publications/')}>{t(lang, 'nav.publications')}</a></li>
         </ul>
       </div>
@@ -78,7 +78,7 @@ const personLd = {
         <p>{join.data.summary}</p>
       </div>
       <div class="cta-action">
-        <a class="btn btn-primary" href={localePath(lang, 'join/')}>{t(lang, 'nav.join')} →</a>
+        <a class="btn btn-warm" href={localePath(lang, 'join/')}>{t(lang, 'nav.join')} →</a>
       </div>
     </div>
   </section>

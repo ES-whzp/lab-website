@@ -83,6 +83,7 @@ const publications = defineCollection({
     doi: z.string().default(''),
     type: z.enum(['journal', 'chapter', 'preprint', 'conference', 'patent']).default('journal'),
     featured: z.boolean().default(false),
+    featuredOrder: z.number().optional(),
     contributions: z
       .array(z.enum(['first', 'co-first', 'corresponding', 'co-corresponding']))
       .default([]),

@@ -17,7 +17,7 @@ const years = [...new Set(news.map((n) => n.data.date.getFullYear()))].sort((a, 
 <BaseLayout lang={lang} path="news/" title={t(lang, 'nav.news')} description={intro}>
   <PageHeader title={t(lang, 'nav.news')} intro={intro} />
   <section class="section">
-    <div class="container narrow-wide">
+    <div class="container">
       {
         years.length === 0 ? (
           <NewsList items={[]} lang={lang} />

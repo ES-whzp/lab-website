@@ -4,14 +4,20 @@ import PageHeader from '../../components/PageHeader.astro';
 import PublicationItem from '../../components/PublicationItem.astro';
 import { type Lang, t, localeParams } from '../../i18n/utils';
 import { getPublications, groupByYear, getPageIntro } from '../../lib/content';
-import { stripMd, inlineMd } from '../../lib/text';
+import { stripMd } from '../../lib/text';
 
 export function getStaticPaths() {
   return localeParams();
 }
 const { lang } = Astro.props as { lang: Lang };
 const pubs = await getPublications();
-const featured = pubs.filter((p) => p.data.featured);
+const featured = pubs
+  .filter((p) => p.data.featured)
+  .sort(
+    (a, b) =>
+      (a.data.featuredOrder ?? 999) - (b.data.featuredOrder ?? 999) ||
+      b.data.date.getTime() - a.data.date.getTime(),
+  );
 const groups = groupByYear(pubs);
 const intro = await getPageIntro('publications');
 
@@ -43,30 +49,9 @@ const ld = {
       <section class="section section-alt">
         <div class="container">
           <h2 class="section-title">{t(lang, 'pub.featured')}</h2>
-          <ul class="pub-selected">
-            {featured.map((p) => (
-              <li>
-                {p.data.doi ? (
-                  <a
-                    class="pub-selected-title"
-                    href={`https://doi.org/${p.data.doi}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={stripMd(p.data.title)}
-                    set:html={inlineMd(p.data.title)}
-                  />
-                ) : (
-                  <span class="pub-selected-title" title={stripMd(p.data.title)} set:html={inlineMd(p.data.title)} />
-                )}
-                <span class="pub-selected-meta">
-                  <span class="pub-selected-sep" aria-hidden="true">·</span>
-                  <em class="pub-selected-venue">{p.data.venue}</em>
-                  <span class="pub-selected-sep" aria-hidden="true">·</span>
-                  <span class="pub-selected-year">{p.data.year}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+          <div class="pub-list pub-list-selected">
+            {featured.map((p) => <PublicationItem pub={p} lang={lang} variant="selected" showFigure={false} />)}
+          </div>
         </div>
       </section>
     )

@@ -17,7 +17,7 @@ const academic = [
   { key: 'researchGate', label: 'ResearchGate', href: contact.researchGate },
   { key: 'pubmed', label: 'PubMed', href: contact.pubmed },
   { key: 'github', label: 'GitHub', href: contact.github },
-  { key: 'institutionPage', label: 'Institutional page', href: contact.institutionPage },
+  { key: 'institutionPage', label: 'Institutional Profile', href: contact.institutionPage },
 ].filter((l) => l.href || contact.showWhenEmpty.includes(l.key));
 ---
 
@@ -53,11 +53,16 @@ const academic = [
                   {
                     academic.map((l) => (
                       <li>
-                        <span class="link-label">{l.label}</span>
                         {l.href ? (
-                          <a href={l.href} target="_blank" rel="noopener noreferrer">{l.href.replace(/^https?:\/\//, '')}</a>
+                          <a class="ext-link" href={l.href} target="_blank" rel="noopener noreferrer">
+                            {l.label}
+                            <span class="ext-arrow" aria-hidden="true">↗</span>
+                          </a>
                         ) : (
-                          <Placeholder lang={lang} />
+                          <>
+                            <span class="link-label">{l.label}</span>
+                            <Placeholder lang={lang} />
+                          </>
                         )}
                       </li>
                     ))

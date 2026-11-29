@@ -19,8 +19,8 @@ const apply = join.data.apply;
 
   <section class="section section-alt">
     <div class:list={['container', 'join-grid', !apply && 'join-grid-two']}>
-      <div class="join-card join-positions">
-        <h2 class="section-title">Open positions</h2>
+      <div class="join-col join-positions">
+        <h2 class="section-title">Open Positions</h2>
         <dl class="position-grid">
           {
             join.data.positions.map((p) => (
@@ -35,8 +35,8 @@ const apply = join.data.apply;
 
       {
         apply && (
-          <aside class="join-card apply-box">
-            <h2 class="section-title">How to apply</h2>
+          <aside class="join-col apply-box">
+            <h2 class="section-title">How to Apply</h2>
             {apply.note && <p class="muted apply-note">{apply.note}</p>}
             <dl class="apply-meta">
               {apply.email && (
@@ -56,7 +56,7 @@ const apply = join.data.apply;
         )
       }
 
-      <div class="join-card join-requirements">
+      <div class="join-col join-requirements">
         <div class="prose join-prose"><Content /></div>
       </div>
     </div>

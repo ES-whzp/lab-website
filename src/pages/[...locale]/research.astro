@@ -27,7 +27,7 @@ const rendered = await Promise.all(items.map(async (r) => ({ r, Content: (await 
               <div class="prose"><Content /></div>
               {r.data.keywords.length > 0 && (
                 <ul class="keyword-list" aria-label={t(lang, 'research.keywords')}>
-                  {r.data.keywords.map((k) => <li class="tag">{k}</li>)}
+                  {r.data.keywords.map((k) => <li>{k}</li>)}
                 </ul>
               )}
             </div>

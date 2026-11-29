@@ -10,9 +10,10 @@ import { inlineMd } from '../lib/text';
 interface Props {
   pub: Publication;
   lang: Lang;
+  variant?: 'selected' | 'full';
   showFigure?: boolean;
 }
-const { pub, lang, showFigure = true } = Astro.props;
+const { pub, lang, variant = 'full', showFigure = true } = Astro.props;
 const d = pub.data;
 
 const isSelf = (name: string) => siteConfig.selfNames.some((s) => s.toLowerCase() === name.trim().toLowerCase());
@@ -43,7 +44,7 @@ const typeLabel =
 const summary = d.summary_en;
 ---
 
-<article class="pub" id={pub.id}>
+<article class:list={['pub', { 'pub-selected-item': variant === 'selected' }]} id={variant === 'full' ? pub.id : undefined}>
   {
     showFigure && d.figure && (
       <a class="pub-figure" href={asset(d.figure)} target="_blank" rel="noopener noreferrer">
@@ -79,26 +80,62 @@ const summary = d.summary_en;
         ))
       }
     </p>
-    <p class="pub-venue">
-      <em>{d.venue}</em>
-      {cite && <span>, {cite}</span>}
-      <span> ({d.year})</span>
-      {typeLabel && <span class="tag">{typeLabel}</span>}
+    <p class="pub-meta">
+      <span class="pub-citation">
+        <em class="pub-venue-name">{d.venue}</em>
+        {variant === 'full' && cite && <span>, {cite}</span>}
+        <span class="pub-year"> ({d.year})</span>
+      </span>
+      {typeLabel && (
+        <>
+          <span class="pub-meta-sep" aria-hidden="true">·</span>
+          <span class="pub-type">{typeLabel}</span>
+        </>
+      )}
+      {d.doi && (
+        <>
+          <span class="pub-meta-sep" aria-hidden="true">·</span>
+          <a
+            class="ext-link pub-doi"
+            href={`https://doi.org/${d.doi}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={d.doi}
+            aria-label={`${t(lang, 'pub.doi')}: ${d.doi}`}
+          >
+            {t(lang, 'pub.doi')}
+            <span class="ext-arrow" aria-hidden="true">↗</span>
+          </a>
+        </>
+      )}
+      {d.pdf && (
+        <>
+          <span class="pub-meta-sep" aria-hidden="true">·</span>
+          <a class="ext-link" href={asset(d.pdf)} target="_blank" rel="noopener noreferrer">
+            {t(lang, 'pub.pdf')}
+            <span class="ext-arrow" aria-hidden="true">↗</span>
+          </a>
+        </>
+      )}
+      {d.code && (
+        <>
+          <span class="pub-meta-sep" aria-hidden="true">·</span>
+          <a class="ext-link" href={d.code} target="_blank" rel="noopener noreferrer">
+            {t(lang, 'pub.code')}
+            <span class="ext-arrow" aria-hidden="true">↗</span>
+          </a>
+        </>
+      )}
+      {d.figure && (
+        <>
+          <span class="pub-meta-sep" aria-hidden="true">·</span>
+          <a class="ext-link" href={asset(d.figure)} target="_blank" rel="noopener noreferrer">
+            {t(lang, 'pub.figure')}
+            <span class="ext-arrow" aria-hidden="true">↗</span>
+          </a>
+        </>
+      )}
     </p>
-    {summary && <p class="pub-summary">{summary}</p>}
-    <ul class="pub-links">
-      {
-        d.doi && (
-          <li>
-            <a href={`https://doi.org/${d.doi}`} target="_blank" rel="noopener noreferrer">
-              {t(lang, 'pub.doi')}: {d.doi}
-            </a>
-          </li>
-        )
-      }
-      {d.pdf && <li><a href={asset(d.pdf)} target="_blank" rel="noopener noreferrer">{t(lang, 'pub.pdf')}</a></li>}
-      {d.code && <li><a href={d.code} target="_blank" rel="noopener noreferrer">{t(lang, 'pub.code')}</a></li>}
-      {d.figure && <li><a href={asset(d.figure)} target="_blank" rel="noopener noreferrer">{t(lang, 'pub.figure')}</a></li>}
-    </ul>
+    {variant === 'full' && summary && <p class="pub-summary">{summary}</p>}
   </div>
 </article>
