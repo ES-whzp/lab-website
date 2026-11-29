@@ -3,22 +3,29 @@ import { asset } from '../i18n/utils';
 
 interface Props {
   siteName: string;
+  affiliation: string;
 }
-const { siteName } = Astro.props;
+const { siteName, affiliation } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="container footer-bottom muted">
-    <img
-      class="footer-emblem"
-      src={asset('/images/profile/cpu-emblem.webp')}
-      alt="China Pharmaceutical University"
-      width="90"
-      height="90"
-      loading="lazy"
-      decoding="async"
-    />
-    <span>© {year} {siteName}</span>
+  <div class="container footer-bottom">
+    <div class="footer-brand">
+      <img
+        class="footer-emblem"
+        src={asset('/images/profile/cpu-emblem.webp')}
+        alt={affiliation}
+        width="52"
+        height="52"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="footer-identity">
+        <span class="footer-lab">{siteName}</span>
+        <span class="footer-org">{affiliation}</span>
+      </div>
+    </div>
+    <span class="footer-copy">© {year} {siteName}</span>
   </div>
 </footer>

@@ -92,6 +92,6 @@ const ldJson = ldList.map((d) => JSON.stringify(d).replace(/</g, '\\u003c'));
     <main id="main">
       <slot />
     </main>
-    <Footer siteName={siteName} />
+    <Footer siteName={siteName} affiliation={profile.data.affiliation} />
   </body>
 </html>

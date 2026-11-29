@@ -15,6 +15,7 @@ const research = await getResearch(lang);
 const join = await getJoin(lang);
 const piPhoto = (await getTeam()).find((m) => m.data.role === 'pi')?.data.photo;
 const displayName = p.name || p.nameEn;
+const visionText = p.vision.replace(/([A-Za-z])-([A-Za-z])/g, '$1\u2011$2');
 
 const site = Astro.site;
 const sameAs = [contact.researchGate, contact.github, contact.institutionPage].filter(Boolean);
@@ -46,7 +47,7 @@ const personLd = {
         <p class="eyebrow">{p.affiliation}</p>
         <h1>{displayName}</h1>
         {p.title && <p class="hero-role">{p.title}</p>}
-        {p.vision && <p class="hero-tagline">{p.vision}</p>}
+        {visionText && <p class="hero-tagline">{visionText}</p>}
         <ul class="hero-links">
           <li><a class="btn btn-primary" href={localePath(lang, 'research/')}>{t(lang, 'nav.research')}</a></li>
           <li><a class="btn" href={localePath(lang, 'publications/')}>{t(lang, 'nav.publications')}</a></li>
@@ -65,14 +66,20 @@ const personLd = {
             />
           )
         }
+        {p.photo && p.photoCaption && <figcaption class="hero-caption">{p.photoCaption}</figcaption>}
       </figure>
     </div>
   </section>
 
   <section class="cta">
     <div class="container cta-inner">
-      <p>{join.data.summary}</p>
-      <a class="btn btn-primary" href={localePath(lang, 'join/')}>{t(lang, 'nav.join')} →</a>
+      <div class="cta-content">
+        <h2 class="cta-title">{t(lang, 'home.joinHeading')}</h2>
+        <p>{join.data.summary}</p>
+      </div>
+      <div class="cta-action">
+        <a class="btn btn-primary" href={localePath(lang, 'join/')}>{t(lang, 'nav.join')} →</a>
+      </div>
     </div>
   </section>
 </BaseLayout>

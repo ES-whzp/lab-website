@@ -6,5 +6,5 @@ export const siteConfig = {
   /** Author name variants to highlight in bold in publication lists */
   selfNames: ['Zhipeng Wang', 'Wang Z', 'Z. Wang', 'Wang, Z.'],
   /** Theme color (China Pharmaceutical University Blue) */
-  themeColor: '#063190',
+  themeColor: '#0B318F',
 };

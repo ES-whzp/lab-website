@@ -27,6 +27,7 @@ const profile = defineCollection({
     title: z.string(),
     affiliation: z.string(),
     photo: link,
+    photoCaption: z.string().default(''),
     tagline: z.string().default(''),
     seoDescription: z.string(),
     vision: z.string().default(''),

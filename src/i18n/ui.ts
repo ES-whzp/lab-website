@@ -21,6 +21,8 @@ export const ui = {
     'nav.menu': 'Menu',
     'nav.skip': 'Skip to content',
 
+    'home.joinHeading': 'Join Our Lab',
+
     'profile.education': 'Education',
     'profile.experience': 'Appointments',
     'profile.honors': 'Honors & Funding',
