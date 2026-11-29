@@ -1,6 +1,6 @@
 ---
 title: "Join Us"
-summary: "We are recruiting postdocs, PhD students, Master’s students, and undergraduate students who are passionate about harnessing AI for biological discovery, uncovering biological dark matter, and developing next-generation gene-editing therapeutics."
+summary: "We welcome postdocs and students passionate about AI-driven biological discovery, exploring biological dark matter, and developing next-generation genome-editing therapeutics."
 positions:
   - name: "Postdoctoral Fellows"
     detail: "1–2 positions"
