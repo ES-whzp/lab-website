@@ -766,6 +766,16 @@ p {
 }
 
 /* ---------- Join Us ---------- */
+main:has(> .join-section) {
+  display: flex;
+  flex-direction: column;
+}
+
+.join-section {
+  flex-grow: 1;
+  padding: clamp(28px, 3.8vh, 40px) 0;
+}
+
 .join-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, .95fr);
@@ -799,8 +809,8 @@ p {
 .join-col .join-prose h2 {
   position: relative;
   font-size: clamp(1.22rem, 1.8vw, 1.45rem);
-  padding-bottom: 10px;
-  margin: 0 0 22px;
+  padding-bottom: 8px;
+  margin: 0 0 14px;
 }
 
 .join-col .join-prose h2:not(:first-child) {
@@ -825,7 +835,7 @@ p {
 }
 
 .position-item {
-  padding: 11px 0;
+  padding: 7px 0;
   border-top: 1px solid var(--c-line-soft);
 }
 
@@ -842,20 +852,20 @@ p {
   font-weight: 600;
   color: var(--c-heading);
   font-size: .98rem;
-  line-height: 1.45;
+  line-height: 1.35;
 }
 
 .position-item dd {
-  margin: 2px 0 0;
+  margin: 1px 0 0;
   color: var(--c-muted);
   font-size: .92rem;
-  line-height: 1.55;
+  line-height: 1.45;
 }
 
 .join-col .join-prose {
   max-width: none;
   font-size: 1rem;
-  line-height: 1.7;
+  line-height: 1.55;
 }
 
 .join-col .join-prose ul {
@@ -863,7 +873,7 @@ p {
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 14px;
+  gap: 9px;
 }
 
 .join-col .join-prose li {
@@ -876,7 +886,7 @@ p {
   content: '';
   position: absolute;
   left: 0;
-  top: .68em;
+  top: .62em;
   width: 5px;
   height: 5px;
   border-radius: 50%;
@@ -886,15 +896,15 @@ p {
 
 .apply-note {
   font-size: .95rem;
-  line-height: 1.65;
-  margin-bottom: 16px;
+  line-height: 1.55;
+  margin-bottom: 12px;
 }
 
 .apply-meta {
   margin: 0;
   display: grid;
-  gap: 14px;
-  padding-top: 14px;
+  gap: 10px;
+  padding-top: 12px;
   border-top: 1px solid var(--c-line-soft);
 }
 
@@ -907,7 +917,7 @@ p {
 }
 
 .apply-meta dd {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
 }
 
 .apply-meta code {
@@ -924,7 +934,7 @@ p {
 @media (max-width: 960px) {
   .join-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 36px;
+    gap: 24px 36px;
   }
 
   .join-positions,
@@ -935,26 +945,29 @@ p {
 
   .join-requirements {
     grid-column: 1 / -1;
-    padding-top: 28px;
+    padding-top: 22px;
     border-top: 1px solid var(--c-line-soft);
   }
 }
 
 @media (max-width: 640px) {
+  .join-section {
+    padding: 32px 0;
+  }
 
   .join-grid,
   .join-grid-two {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
 
   .join-requirements {
     grid-column: auto;
-    padding-top: 24px;
+    padding-top: 20px;
   }
 
   .apply-box {
-    padding-top: 24px;
+    padding-top: 20px;
     border-top: 1px solid var(--c-line-soft);
   }
 }
