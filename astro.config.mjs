@@ -3,10 +3,9 @@ import { defineConfig } from 'astro/config';
 /**
  * 部署地址配置：
  * - GitHub Actions 会自动注入 SITE_URL 与 BASE_PATH（见 .github/workflows/deploy.yml）。
- * - 本地开发默认 http://localhost:4321 与根路径 /。
- * - 若绑定自定义域名（如 https://wanglab.cpu.edu.cn），在仓库 Settings → Pages 中配置后无需改代码。
+ * - 本地构建默认使用正式规范域名 https://www.wangzhp.com 与根路径 /，确保本地产物中的 sitemap.xml、robots.txt 与 canonical 一致。
  */
-const site = process.env.SITE_URL || 'http://localhost:4321';
+const site = process.env.SITE_URL || 'https://www.wangzhp.com';
 const base = process.env.BASE_PATH || '/';
 
 export default defineConfig({
