@@ -14,7 +14,12 @@ const { Content } = await render(join);
 const apply = join.data.apply;
 ---
 
-<BaseLayout lang={lang} path="join/" title={join.data.title} description={join.data.summary}>
+<BaseLayout
+  lang={lang}
+  path="join/"
+  title="Join Us — Open Positions & Recruitment"
+  description="Open positions for postdocs, PhD and Master’s students, and undergraduates at Wang Lab, China Pharmaceutical University. Apply via email with your CV."
+>
   <PageHeader title={join.data.title} intro={join.data.summary} />
 
   <section class="section section-alt join-section">

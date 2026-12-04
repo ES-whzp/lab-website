@@ -36,7 +36,13 @@ const ld = {
 };
 ---
 
-<BaseLayout lang={lang} path="publications/" title={t(lang, 'nav.publications')} description={intro} jsonLd={ld}>
+<BaseLayout
+  lang={lang}
+  path="publications/"
+  title="Publications — Genome Editing & CRISPR"
+  description="Selected and full publications by Zhipeng Wang and Wang Lab on miniature CRISPR-Cas12 discovery, structural mechanisms, and bacterial genome editing."
+  jsonLd={ld}
+>
   <PageHeader title={t(lang, 'nav.publications')} intro={intro}>
     <ul class="legend">
       <li><sup>#</sup> {t(lang, 'pub.legend.cofirst')}</li>

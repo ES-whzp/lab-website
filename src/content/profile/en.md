@@ -7,7 +7,8 @@ title: "Principal Investigator | PhD Supervisor"
 affiliation: "China Pharmaceutical University"
 photo: "/images/profile/TheEternalGame.webp"                      # Homepage hero photo (shows CPU emblem when empty; replace with e.g. /images/profile/lab.jpg later)
 photoCaption: "An ancient evolutionary game, a treasure trove of molecular tools."
-seoDescription: "Homepage of Wang Lab at China Pharmaceutical University: AI-guided discovery of genome-editing systems, structural and catalytic mechanisms of genome-editing complexes, and development of genome-editing therapies."
+seoTitle: "Wang Lab (王志鹏) | China Pharmaceutical University (中国药科大学)"
+seoDescription: "王志鹏课题组，中国药科大学。聚焦AI4S、生物暗物质挖掘、基因编辑机制及基因治疗。Wang Lab explores biological dark matter and develops genome-editing therapeutics."
 vision: >-
   Exploring life's hidden molecular diversity to advance genome editing and human health.
 education:

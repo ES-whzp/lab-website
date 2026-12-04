@@ -14,16 +14,18 @@ interface Props {
   /** 页面路径，例如 'research/'；用于导航高亮与 canonical */
   path: string;
   title?: string;
+  /** 完整自定义页面标题（不自动追加 | siteName） */
+  rawTitle?: string;
   description?: string;
   /** 额外的 JSON-LD 结构化数据 */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
 }
 
-const { lang, path, title, description, jsonLd, noindex = false } = Astro.props;
+const { lang, path, title, rawTitle, description, jsonLd, noindex = false } = Astro.props;
 const profile = await getProfile(lang);
 const siteName = profile.data.labName;
-const fullTitle = title ? `${title} | ${siteName}` : siteName;
+const fullTitle = rawTitle ?? (title ? `${title} | ${siteName}` : siteName);
 const desc = description || profile.data.seoDescription;
 
 const site = Astro.site;

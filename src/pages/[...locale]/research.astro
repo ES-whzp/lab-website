@@ -14,7 +14,12 @@ const intro = await getPageIntro('research');
 const rendered = await Promise.all(items.map(async (r) => ({ r, Content: (await render(r)).Content })));
 ---
 
-<BaseLayout lang={lang} path="research/" title={t(lang, 'nav.research')} description={intro}>
+<BaseLayout
+  lang={lang}
+  path="research/"
+  title="Research — Genome Editing & AI4S"
+  description="Research at Wang Lab (China Pharmaceutical University): AI-guided genome editor discovery, cryo-EM structural mechanisms, and gene-editing therapeutics."
+>
   <PageHeader title={t(lang, 'nav.research')} intro={intro} />
   <section class="section">
     <div class="container">

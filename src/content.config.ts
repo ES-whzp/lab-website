@@ -29,6 +29,7 @@ const profile = defineCollection({
     photo: link,
     photoCaption: z.string().default(''),
     tagline: z.string().default(''),
+    seoTitle: z.string().default(''),
     seoDescription: z.string(),
     vision: z.string().default(''),
     education: z
@@ -122,6 +123,7 @@ const news = defineCollection({
     date: z.coerce.date(),
     category: z.enum(['publication', 'research', 'exchange', 'team']),
     summary: z.string().default(''),
+    seoDescription: z.string().default(''),
     link: link,
     image: link,
     draft: z.boolean().default(false),

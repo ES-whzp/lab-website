@@ -26,13 +26,15 @@ const ld = {
   datePublished: entry.data.date.toISOString().slice(0, 10),
   description: entry.data.summary,
 };
+const hasSiteName = entry.data.title.toLowerCase().includes('wang lab');
 ---
 
 <BaseLayout
   lang={lang}
   path={path}
   title={entry.data.title}
-  description={entry.data.summary || entry.data.title}
+  rawTitle={hasSiteName ? entry.data.title : undefined}
+  description={entry.data.seoDescription || entry.data.summary || entry.data.title}
   jsonLd={ld}
 >
   <article class="section">
