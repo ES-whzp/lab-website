@@ -21,7 +21,7 @@ const initials = (s: string) => s.split(/\s+/).map((w) => w[0]).join('').slice(0
 <BaseLayout
   lang={lang}
   path="team/"
-  title="Team — Principal Investigator Zhipeng Wang"
+  title={t(lang, 'nav.team')}
   description="Meet Zhipeng Wang, Principal Investigator and PhD Supervisor at China Pharmaceutical University, and the research team of Wang Lab."
 >
   <PageHeader title={t(lang, 'nav.team')} intro={intro} />

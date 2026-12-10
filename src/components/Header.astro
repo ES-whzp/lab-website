@@ -2,14 +2,15 @@
 /**
  * 页眉导航。移动端菜单使用原生 <details> 实现，无需 JavaScript。
  */
-import { type Lang, t, localePath } from '../i18n/utils';
+import { type Lang, t, localePath, asset } from '../i18n/utils';
 
 interface Props {
   lang: Lang;
   path: string;
   siteName: string;
+  affiliation: string;
 }
-const { lang, path, siteName } = Astro.props;
+const { lang, path, siteName, affiliation } = Astro.props;
 
 const items = [
   { key: 'nav.home', path: '' },
@@ -26,8 +27,15 @@ const isActive = (p: string) => (p === '' ? path === '' : path.startsWith(p));
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href={localePath(lang, '')}>
-      <span class="brand-name">{siteName}</span>
+    <a class="brand" href={localePath(lang, '')} aria-label={`${siteName} — ${affiliation}`}>
+      <img
+        class="brand-emblem"
+        src={asset('/images/profile/cpu-emblem.webp')}
+        alt={affiliation}
+        width="44"
+        height="44"
+        decoding="async"
+      />
     </a>
 
     <nav class="nav-desktop" aria-label="Main">

@@ -90,10 +90,10 @@ const ldJson = ldList.map((d) => JSON.stringify(d).replace(/</g, '\\u003c'));
   </head>
   <body>
     <a class="skip-link" href="#main">{t(lang, 'nav.skip')}</a>
-    <Header lang={lang} path={path} siteName={siteName} />
+    <Header lang={lang} path={path} siteName={siteName} affiliation={profile.data.affiliation} />
     <main id="main">
       <slot />
     </main>
-    <Footer siteName={siteName} affiliation={profile.data.affiliation} />
+    <Footer siteName={siteName} />
   </body>
 </html>

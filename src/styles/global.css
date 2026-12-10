@@ -198,19 +198,25 @@ p {
 }
 
 .brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   color: var(--c-primary);
+  transition: opacity .18s ease;
 }
 
 .brand:hover {
   text-decoration: none;
+  opacity: .84;
 }
 
-.brand-name {
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: .01em;
+.brand-emblem {
+  display: block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
 }
 
 .nav-desktop {
@@ -413,6 +419,7 @@ p {
 
 @media (prefers-reduced-motion: reduce) {
 
+  .brand,
   .btn,
   .nav-desktop a {
     transition: none;
@@ -1652,41 +1659,7 @@ main:has(> .join-section) {
 .footer-bottom {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  flex-wrap: wrap;
-}
-
-.footer-brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
-}
-
-.footer-emblem {
-  width: 52px;
-  height: 52px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-.footer-identity {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  line-height: 1.35;
-}
-
-.footer-lab {
-  font-size: .95rem;
-  font-weight: 650;
-  color: var(--c-primary);
-}
-
-.footer-org {
-  font-size: .84rem;
-  color: var(--c-muted);
+  justify-content: flex-end;
 }
 
 .footer-copy {
@@ -1699,21 +1672,17 @@ main:has(> .join-section) {
     padding: 0 18px;
   }
 
+  .brand-emblem {
+    width: 40px;
+    height: 40px;
+  }
+
   .section {
     padding: 40px 0;
   }
 
   .page-header {
     padding: 36px 0 24px;
-  }
-
-  .footer-bottom {
-    gap: 10px 16px;
-  }
-
-  .footer-emblem {
-    width: 48px;
-    height: 48px;
   }
 }
 

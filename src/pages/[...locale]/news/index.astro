@@ -17,7 +17,7 @@ const years = [...new Set(news.map((n) => n.data.date.getFullYear()))].sort((a, 
 <BaseLayout
   lang={lang}
   path="news/"
-  rawTitle="News & Updates | Wang Lab, China Pharmaceutical University"
+  title={t(lang, 'nav.news')}
   description="Latest news, research milestones, publications, academic exchanges, and recruitment announcements from Wang Lab at China Pharmaceutical University."
 >
   <PageHeader title={t(lang, 'nav.news')} intro={intro} />
